@@ -12,10 +12,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-/      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.7
-      - run: gradle :app:assembleDebug --no-daemon
+      - run: wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+      - run: unzip -q gradle-8.7-bin.zip
+      - run: ../gradle-8.7/bin/gradle :app:assembleDebug --no-daemon
         working-directory: SelfControl
       - uses: actions/upload-artifact@v4
         with:
